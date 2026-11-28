@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments and secrets
+.venv/
+venv/
+.env
+.env.*
+
+# Security scan reports (preserve locally)
+bandit-report.txt
+dependency-report.txt
+zap-report.html
+
+# Local databases
+*.sqlite3
+
+# Local database and uploaded files
+db.sqlite3
+media/
