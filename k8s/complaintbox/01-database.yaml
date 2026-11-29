@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: complaintbox-db
+  namespace: complaintbox
+spec:
+  ports:
+    - name: mysql
+      port: 3306
+      targetPort: 3307
+      protocol: TCP
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: complaintbox-db
+  namespace: complaintbox
+subsets:
+  - addresses:
+      - ip: 172.31.31.132
+    ports:
+      - name: mysql
+        port: 3307
+        protocol: TCP

@@ -79,10 +79,10 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'complaintbox',
-        'HOST': 'complaintbox-db',
+        'HOST': os.environ.get('DB_HOST', 'complaintbox-db'),
         'USER': 'root',
         'PASSWORD': os.environ['DB_PASSWORD'],
-        'PORT': '3306',
+        'PORT': os.environ.get('DB_PORT', '3306'),
         'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
         }
